@@ -1,0 +1,128 @@
+---
+title: "Untitled"
+output: html_document
+date: "2026-01-07"
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+```{r}
+3 + 7 * 2
+(3 + 7) * 2
+10 / 3
+sqrt(81)
+```
+
+```{r}
+w <- 6:10
+v = c(1,2,3,4,5)
+x = c(v,w)
+y = 2*x
+y
+```
+```{r}
+x <- 10
+y <- 4
+z = x^2 + y
+x = x + 5
+x
+y
+z
+```
+```{r}
+v <- c(2, 8.3, 5, 1, 9)
+length(v)
+sum(v)
+sum(v)/length(v)
+```
+```{r}
+f_linear <- function(x) {
+  return(3*x - 2)
+}
+f_linear(10)
+
+weighted_sum <- function(x,w) {
+  return(x+w)
+}
+weighted_sum(3,7)
+num_summary <- function(x) {
+  L = length(x)
+  m = mean(x)
+  sdv = sd(x)
+  return(c(L, m, sdv))
+
+}
+vec = c(10, 37, 14, 23, 32, 27, 24, 21, 18, 20)
+num_summary(vec)
+```
+
+```{r}
+classify_number <- function(s) {
+  if(s > 0){
+    return('Positive')
+  } else if (s < 0) {
+    return('Negative')
+  } else {
+    return('Zero')
+  }
+}
+classify_number(sample(-100:100, 1))
+score_grade <- function(s) {
+  grade <- character(0)
+  for(num in s){
+    if(num >= 90){
+      grade = c(grade, 'A')
+    } else if(num >= 80) {
+      grade = c(grade, 'B')
+    } else if(num >= 70) {
+      grade = c(grade, 'C')
+    } else if (num >= 60){
+      grade = c(grade, 'D')
+    } else {
+      grade = c(grade, 'F')
+    }
+  }
+  return(grade)
+}
+c = sample(1:100, 5)
+c
+score_grade(c)
+
+```
+```{r}
+x <- c(3, 1, 4, 1, 5, 9)
+total = 0
+count_ge_4 = 0
+runningtotal <- character(0)
+for(num in x){
+  if(num >= 4){
+    count_ge_4 = count_ge_4 + 1
+  }
+  add = num
+  total = add + total
+  runningtotal = c(runningtotal, total)
+}
+total
+count_ge_4
+runningtotal
+```
+```{r}
+sums = 0
+tenct = 0
+set.seed(42)
+two_dice_sum <- function(x){
+  for(i in 1:x){
+    c = sample(1:6, 2)
+    add = sum(c)
+    if(add >= 10){
+      tenct = tenct + 1
+    }
+    sums = sums + add
+  }
+  tprb = tenct/x
+  return(c(sums, tprb))
+}
+two_dice_sum(10000)
+```
+
